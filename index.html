@@ -285,10 +285,67 @@
     .info-card:last-child{grid-column:1 / -1;}
     .timeline{grid-template-columns:1fr 1fr;}
   }
+  /* ---------- Add-on flourishes ---------- */
+  .grain{
+    position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+  .petals i{
+    position:absolute;top:-10vh;display:block;
+    background:linear-gradient(140deg,#f7ded0,#c98f7a 70%);
+    border-radius:62% 8% 62% 8%;
+    opacity:0;will-change:transform;
+    animation:petalFall linear infinite;
+    box-shadow:0 1px 2px rgba(80,40,30,.15);
+  }
+  .petals--gold i{background:linear-gradient(140deg,#fff3c4,#d4af37 70%);box-shadow:0 0 6px rgba(246,230,168,.5);}
+  @keyframes petalFall{
+    0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0;}
+    12%{opacity:.75;}
+    88%{opacity:.5;}
+    100%{transform:translate3d(48px,112vh,0) rotate(340deg);opacity:0;}
+  }
+  .sparkle{
+    position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:80;
+    background:radial-gradient(circle,#fff8dc,#d4af37 55%,transparent 72%);
+    filter:drop-shadow(0 0 5px rgba(246,230,168,.9));
+    animation:sparkleOut .9s ease-out forwards;
+  }
+  @keyframes sparkleOut{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.4);}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.5);}
+  }
+  .burst-petal{
+    position:fixed;width:12px;height:12px;pointer-events:none;z-index:110;
+    background:linear-gradient(140deg,#f7ded0,#c98f7a 70%);
+    border-radius:62% 8% 62% 8%;
+    animation:petalBurst 1.5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes petalBurst{
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg);}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));}
+  }
+  .divider path{stroke-dasharray:340;stroke-dashoffset:340;}
+  .reveal.in .divider path{animation:drawLine 1.9s ease forwards;}
+  @keyframes drawLine{to{stroke-dashoffset:0;}}
+  .num.flip{animation:flipIn .5s cubic-bezier(.2,.8,.2,1);}
+  @keyframes flipIn{0%{transform:translateY(-38%) scale(.92);opacity:.15;}100%{transform:none;opacity:1;}}
+  .info-card{transition:transform .4s,box-shadow .4s,border-color .4s;}
+  @media (hover:hover){
+    .info-card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(6,35,27,.5);border-color:rgba(212,175,55,.6);}
+  }
+  .info-grid .reveal:nth-child(2){transition-delay:.08s;}
+  .info-grid .reveal:nth-child(3){transition-delay:.16s;}
+  .timeline .reveal:nth-child(2){transition-delay:.12s;}
+  .closing .wrap{position:relative;z-index:2;}
+  .verse-card .corner{color:var(--gold);opacity:.55;}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
     .reveal{opacity:1;transform:none;}
     .hero__mandala{animation:none;}
+    .divider path{stroke-dashoffset:0;animation:none;}
   }
 </style>
 </head>
@@ -328,6 +385,7 @@
 </div>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <main class="card" id="card">
   <section class="hero section" id="top">
@@ -340,6 +398,7 @@
         <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="18"/>
       </g>
     </svg>
+    <div class="petals" aria-hidden="true"></div>
     <div class="wrap reveal">
       <p class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
       <p class="bismillah-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
@@ -363,6 +422,10 @@
   <section class="section verse dark">
     <div class="wrap">
       <div class="verse-card reveal">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
         <p class="kicker">A blessing from the Qur'an</p>
         <h2 class="h2">Surah Ar-Rum</h2>
         <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
@@ -446,6 +509,7 @@
   </section>
 
   <section class="section closing dark">
+    <div class="petals petals--gold" aria-hidden="true"></div>
     <div class="wrap reveal">
       <svg class="divider divider--dark" viewBox="0 0 220 24" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -511,17 +575,24 @@
   const target = new Date(CONFIG.dateISO).getTime();
   const cd = { d: $("#days"), h: $("#hours"), m: $("#mins"), s: $("#secs") };
   function pad2(n){ return String(n).padStart(2, "0"); }
+  function setNum(el, val){
+    if (el.textContent === val) return;
+    el.textContent = val;
+    el.classList.remove("flip");
+    void el.offsetWidth;
+    el.classList.add("flip");
+  }
   function tickCountdown(){
     let diff = target - Date.now();
     if (diff <= 0){
-      cd.d.textContent = "00"; cd.h.textContent = "00"; cd.m.textContent = "00"; cd.s.textContent = "00";
+      setNum(cd.d, "00"); setNum(cd.h, "00"); setNum(cd.m, "00"); setNum(cd.s, "00");
       $("#countNote").textContent = "Alhamdulillah — the day is here";
       return;
     }
-    cd.d.textContent = pad2(Math.floor(diff / 86400000));
-    cd.h.textContent = pad2(Math.floor(diff / 3600000) % 24);
-    cd.m.textContent = pad2(Math.floor(diff / 60000) % 60);
-    cd.s.textContent = pad2(Math.floor(diff / 1000) % 60);
+    setNum(cd.d, pad2(Math.floor(diff / 86400000)));
+    setNum(cd.h, pad2(Math.floor(diff / 3600000) % 24));
+    setNum(cd.m, pad2(Math.floor(diff / 60000) % 60));
+    setNum(cd.s, pad2(Math.floor(diff / 1000) % 60));
   }
   tickCountdown();
   setInterval(tickCountdown, 1000);
@@ -577,12 +648,34 @@
   $("#fabShare").addEventListener("click", shareInvite);
   $("#calLink").addEventListener("click", () => toast("Adding to your calendar…"));
 
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const intro = $("#intro");
   const sealBtn = $("#sealBtn");
   let opened = false;
+  function burstPetals(){
+    if (reduce) return;
+    const rect = sealBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    for (let i = 0; i < 18; i++){
+      const p = document.createElement("span");
+      p.className = "burst-petal";
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 80 + Math.random() * 160;
+      p.style.setProperty("--dx", (Math.cos(ang) * dist) + "px");
+      p.style.setProperty("--dy", (Math.sin(ang) * dist - 40) + "px");
+      p.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+      p.style.animationDelay = (Math.random() * 0.12) + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }
+  }
   function openCard(){
     if (opened) return;
     opened = true;
+    burstPetals();
     intro.classList.add("is-open");
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
@@ -604,7 +697,6 @@
   }, { passive: true });
   intro.addEventListener("wheel", (e) => { if (e.deltaY > 10) openCard(); }, { passive: true });
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dust = $("#dust");
   if (!reduce){
     const count = 26;
@@ -621,6 +713,41 @@
     }
   }
 
+  function buildPetals(selector, count){
+    if (reduce) return;
+    const layer = document.querySelector(selector);
+    if (!layer) return;
+    for (let i = 0; i < count; i++){
+      const p = document.createElement("i");
+      const size = 6 + Math.random() * 9;
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.width = size + "px";
+      p.style.height = (size * 1.25) + "px";
+      p.style.animationDuration = (9 + Math.random() * 10) + "s";
+      p.style.animationDelay = (-Math.random() * 18) + "s";
+      layer.appendChild(p);
+    }
+  }
+  buildPetals(".hero .petals", 14);
+  buildPetals(".closing .petals", 10);
+
+  document.addEventListener("click", (e) => {
+    if (reduce || !opened) return;
+    for (let i = 0; i < 6; i++){
+      const s = document.createElement("span");
+      s.className = "sparkle";
+      s.style.left = e.clientX + "px";
+      s.style.top = e.clientY + "px";
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 18 + Math.random() * 42;
+      s.style.setProperty("--dx", (Math.cos(ang) * dist) + "px");
+      s.style.setProperty("--dy", (Math.sin(ang) * dist) + "px");
+      s.style.animationDelay = (Math.random() * 0.08) + "s";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1100);
+    }
+  }, { passive: true });
+
   if ("IntersectionObserver" in window){
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -630,7 +757,7 @@
         }
       });
     }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
-    $$(".reveal").forEach(el => io.observe(el));
+    $$(".reveal").forEach(el => { if (!el.closest(".hero")) io.observe(el); });
   } else {
     $$(".reveal").forEach(el => el.classList.add("in"));
   }
@@ -644,6 +771,10 @@
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
       progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      if (!reduce){
+        const mandala = document.querySelector(".hero__mandala");
+        if (mandala) mandala.style.translate = "0 " + Math.min(h.scrollTop * 0.12, 140) + "px";
+      }
       ticking = false;
     });
   }
