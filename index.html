@@ -248,7 +248,6 @@
   .closing{background:radial-gradient(120% 100% at 50% 100%,#fff6f3,#f8dfda 70%);color:var(--ink);}
   .closing-dua{font-style:italic;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.8;color:var(--ink);max-width:34ch;margin:10px auto 26px;}
   .closing-names{font-family:var(--display);font-style:italic;font-weight:500;text-transform:capitalize;font-size:clamp(1.7rem,8vw,2.7rem);color:var(--rose-deep);margin:0 0 6px;line-height:1.25;}
-  .closing-hashtag{font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-3);margin:0 0 20px;}
   .closing-foot{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0;}
 
   .fab{
@@ -497,7 +496,6 @@
       </svg>
       <p class="closing-dua">“May Allah bless this union with love, mercy, and a lifetime of togetherness.”</p>
       <p class="closing-names" id="closingNames">Amina &amp; Yusuf</p>
-      <p class="closing-hashtag" id="hashtag">#AminaAndYusuf</p>
       <p class="closing-foot">With love and du'as · <span id="footDate">16.01.2027</span></p>
     </div>
   </section>
@@ -521,8 +519,7 @@
     detailTime: "Nikkah at 1:30 PM · Lunch to follow",
     venueName: "1969",
     venueAddress: "Shakarparian Road, Opposite Lok Virsa, Islamabad",
-    mapsQuery: "1969 Shakarparian Road Opposite Lok Virsa Islamabad",
-    hashtag: "#AhmedAndJaveria"
+    mapsQuery: "1969 Shakarparian Road Opposite Lok Virsa Islamabad"
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -542,7 +539,6 @@
   $("#venueAddr").textContent = CONFIG.venueAddress;
   $$(".venueInline").forEach(el => el.textContent = CONFIG.venueName);
   $("#closingNames").textContent = fullNames;
-  $("#hashtag").textContent = CONFIG.hashtag;
   $("#footDate").textContent = CONFIG.shortDate;
   document.title = fullNames + " · Nikkah Invitation";
   document.querySelector('meta[property="og:title"]').setAttribute("content", fullNames + " · Nikkah Invitation");
